@@ -1,0 +1,8 @@
+export default function Card({ data, handleClick }) {
+  return (
+    <div onClick={()=>handleClick(data.id)}>
+      <img src={data.image} alt={data.name} />
+      <p>{data.name}</p>
+    </div>
+  );
+}
