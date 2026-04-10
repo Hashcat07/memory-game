@@ -1,5 +1,6 @@
 import { useState,useEffect } from "react";
 import Container from "./components/Container"
+import "./App.css"
 export default function App(){
     const[cards,setCards]=useState([])
     useEffect(()=>{
@@ -23,10 +24,23 @@ export default function App(){
       fetchData()  
     },[])
 
-    return (
+    function handleShuffle(){
+        const arr=[...cards]
+        for (let i = arr.length - 1; i > 0; i--) {
+    	const j = Math.floor(Math.random() * (i + 1));
+    	[arr[i], arr[j]] = [arr[j], arr[i]];
+  	}
+        setCards(arr)
+    }
+
+    return (<>
+      <header>
+        <div className="title"><h1>Memory Game</h1></div>
+      </header>
         <Container
         data={cards}
-        setCards={setCards}
+        handleShuffle={handleShuffle}
         />
+      </>
     )
 }
