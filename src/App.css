@@ -160,3 +160,18 @@ header h1 {
     align-items: center;
     padding: 2rem;
 }
+
+.errorBox {
+  text-align: center;
+  margin-top: 2rem;
+}
+
+.errorBox button {
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  background: #e94560;
+  border: none;
+  color: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+}
