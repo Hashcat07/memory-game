@@ -17,7 +17,7 @@ export default function App() {
         const offset = Math.floor(Math.random() * 1000);
 
         const resShort = await fetch(
-          `https://pokeapi.co/api/v2/pokemon?limit=12&offset=${offset}`
+          `https://pokeapi.co/api/v2/pokemon?limit=12&offset=${offset}`,
         );
 
         if (!resShort.ok) throw new Error();
@@ -35,7 +35,7 @@ export default function App() {
               name: info.name,
               image: info.sprites.front_default,
             };
-          })
+          }),
         );
 
         setCards(detailed);
